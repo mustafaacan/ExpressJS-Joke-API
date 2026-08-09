@@ -1,6 +1,6 @@
 # ExpressJS Joke API
 
-A simple REST API built with Node.js and Express for practicing CRUD operations, middleware, request validation, route parameters, query parameters, and protected endpoints.
+A learning-focused REST API built with Node.js and Express, accompanied by a ready-to-use Postman collection. Start the Express server, import the collection, and run the prepared requests to explore the API.
 
 > **Course Inspiration:** This learning project was inspired by Angela Yu's *The Complete Full-Stack Web Development Bootcamp*. You can follow the related lesson on [Udemy](https://www.udemy.com/course/the-complete-web-development-bootcamp/learn/lecture/39461822#overview).
 
@@ -15,11 +15,13 @@ This project demonstrates how to:
 - Validate request parameters and bodies with middleware
 - Protect delete operations with a demo master key
 - Handle unknown routes and unexpected errors
+- Build and organize reusable API requests in Postman
 
 ## Requirements
 
 - Node.js 20.12 or later
 - npm
+- [Postman](https://www.postman.com/downloads/)
 
 ## Installation
 
@@ -38,6 +40,27 @@ For a regular start without automatic reloading, use:
 ```bash
 npm start
 ```
+
+## Run the API with Postman
+
+Postman is the primary client for exploring this project. The included collection demonstrates the API workflow with prepared GET, POST, PUT, PATCH, and DELETE requests.
+
+1. Keep the Express server running at `http://localhost:3000`.
+2. Open Postman and select **Import**.
+3. Import [`postman/JokeAPI.postman_collection.json`](postman/JokeAPI.postman_collection.json).
+4. Open the imported **JokeAPI** collection.
+5. Send the prepared requests and inspect their headers, parameters, bodies, status codes, and JSON responses.
+
+The collection includes examples for:
+
+- Retrieving random and individual jokes
+- Filtering jokes with query parameters
+- Creating jokes with JSON request bodies
+- Comparing full updates (`PUT`) with partial updates (`PATCH`)
+- Sending the `x-master-key` header for protected DELETE operations
+- Observing successful responses and common API errors
+
+> Start or restart the Express server before using the collection. Because the API stores data in memory, restarting the server restores the original dataset.
 
 ## Environment Variables
 
@@ -61,48 +84,7 @@ The master key is intentionally public because this is a learning project. In a 
 | `DELETE` | `/jokes/:id` | Temporarily deletes a joke |
 | `DELETE` | `/all` | Temporarily deletes all jokes |
 
-### Create a Joke
-
-Both `text` and `type` are required.
-
-```bash
-curl -X POST http://localhost:3000/jokes \
-  -H "Content-Type: application/json" \
-  -d '{"text":"Why did the developer go broke? Because they used up all their cache.","type":"Programming"}'
-```
-
-Example response:
-
-```json
-{
-  "id": 57,
-  "jokeText": "Why did the developer go broke? Because they used up all their cache.",
-  "jokeType": "Programming"
-}
-```
-
-### Filter Jokes
-
-```bash
-curl "http://localhost:3000/filter?type=Science"
-```
-
-The type comparison is case-insensitive.
-
-### Delete a Joke
-
-Delete operations require the public demo key in the `x-master-key` header.
-
-```bash
-curl -X DELETE http://localhost:3000/jokes/1 \
-  -H "x-master-key: 4VGP2DN-6EWM4SJ-N6FGRHV-Z3PR3TT"
-```
-
-Deleted records are only marked as unavailable in memory; the original dataset is not permanently modified.
-
-## Postman Collection
-
-Import [`postman/JokeAPI.postman_collection.json`](postman/JokeAPI.postman_collection.json) into Postman to try the prepared requests.
+Delete operations require the public demo key in the `x-master-key` header. Deleted records are marked as unavailable in memory; the original dataset is not permanently modified.
 
 ## Project Structure
 
@@ -123,6 +105,31 @@ Import [`postman/JokeAPI.postman_collection.json`](postman/JokeAPI.postman_colle
 ## Data Persistence
 
 The project uses an in-memory array instead of a database. New jokes, updates, and deletion states are reset whenever the server restarts.
+
+## Alternative: cURL
+
+The Postman collection is the recommended way to explore this project. If you prefer a command-line client, the same API can also be called with cURL.
+
+### Create a Joke
+
+```bash
+curl -X POST http://localhost:3000/jokes \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Why did the developer go broke? Because they used up all their cache.","type":"Programming"}'
+```
+
+### Filter Jokes
+
+```bash
+curl "http://localhost:3000/filter?type=Science"
+```
+
+### Delete a Joke
+
+```bash
+curl -X DELETE http://localhost:3000/jokes/1 \
+  -H "x-master-key: 4VGP2DN-6EWM4SJ-N6FGRHV-Z3PR3TT"
+```
 
 ## License
 
