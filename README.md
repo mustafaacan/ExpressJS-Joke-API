@@ -1,19 +1,25 @@
 # ExpressJS Joke API
 
-Express.js ile geliştirilmiş, şakalar üzerinde CRUD işlemleri sunan basit bir REST API.
+A simple REST API built with Node.js and Express for practicing CRUD operations, middleware, request validation, route parameters, query parameters, and protected endpoints.
 
-## Özellikler
+## Learning Goals
 
-- Rastgele veya ID ile şaka getirme
-- Türe göre filtreleme
-- Yeni şaka ekleme
-- Şakaları tamamen veya kısmen güncelleme
-- Master key ile korunan geçici silme işlemleri
-- Postman koleksiyonu
+This project demonstrates how to:
 
-## Kurulum
+- Retrieve a random joke or a joke by ID
+- Filter jokes by category
+- Create new jokes
+- Fully or partially update existing jokes
+- Validate request parameters and bodies with middleware
+- Protect delete operations with a demo master key
+- Handle unknown routes and unexpected errors
 
-Gereksinim: Node.js 20.12 veya üzeri.
+## Requirements
+
+- Node.js 20.12 or later
+- npm
+
+## Installation
 
 ```bash
 git clone https://github.com/mustafaacan/ExpressJS-Joke-API.git
@@ -23,31 +29,39 @@ cp .env.example .env
 npm run dev
 ```
 
-Uygulama varsayılan olarak `http://localhost:3000` adresinde çalışır.
+The API runs at `http://localhost:3000` by default.
 
-## Ortam değişkenleri
+For a regular start without automatic reloading, use:
 
-| Değişken | Açıklama | Varsayılan |
+```bash
+npm start
+```
+
+## Environment Variables
+
+| Variable | Description | Default |
 | --- | --- | --- |
-| `PORT` | Sunucunun çalışacağı port | `3000` |
-| `MASTER_KEY` | DELETE isteklerinde `x-master-key` başlığıyla gönderilen demo anahtarı | `4VGP2DN-6EWM4SJ-N6FGRHV-Z3PR3TT` |
+| `PORT` | Port used by the Express server | `3000` |
+| `MASTER_KEY` | Demo key sent through the `x-master-key` header for DELETE requests | `4VGP2DN-6EWM4SJ-N6FGRHV-Z3PR3TT` |
 
-Bu proje öğrenim amaçlı olduğu için demo master key herkese açıktır. Gerçek bir uygulamada gizli ve güçlü bir anahtar kullanılmalı, `.env` dosyası repoya eklenmemelidir.
+The master key is intentionally public because this is a learning project. In a production application, secrets should be strong, stored securely, and never committed to a repository.
 
-## API uçları
+## API Endpoints
 
-| Metot | Uç | Açıklama |
+| Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/` veya `/random` | Rastgele bir şaka getirir |
-| `GET` | `/jokes/:id` | ID ile bir şaka getirir |
-| `GET` | `/filter?type=Science` | Şakaları türe göre filtreler |
-| `POST` | `/jokes` | Yeni şaka ekler |
-| `PUT` | `/jokes/:id` | Bir şakayı tamamen günceller |
-| `PATCH` | `/jokes/:id` | Bir şakayı kısmen günceller |
-| `DELETE` | `/jokes/:id` | Bir şakayı geçici olarak siler |
-| `DELETE` | `/all` | Tüm şakaları geçici olarak siler |
+| `GET` | `/` or `/random` | Returns a random active joke |
+| `GET` | `/jokes/:id` | Returns a joke by ID |
+| `GET` | `/filter?type=Science` | Filters active jokes by type |
+| `POST` | `/jokes` | Creates a new joke |
+| `PUT` | `/jokes/:id` | Replaces the editable fields of a joke |
+| `PATCH` | `/jokes/:id` | Partially updates a joke |
+| `DELETE` | `/jokes/:id` | Temporarily deletes a joke |
+| `DELETE` | `/all` | Temporarily deletes all jokes |
 
-### Yeni şaka örneği
+### Create a Joke
+
+Both `text` and `type` are required.
 
 ```bash
 curl -X POST http://localhost:3000/jokes \
@@ -55,16 +69,40 @@ curl -X POST http://localhost:3000/jokes \
   -d '{"text":"Why did the developer go broke? Because they used up all their cache.","type":"Programming"}'
 ```
 
-### Silme örneği
+Example response:
+
+```json
+{
+  "id": 57,
+  "jokeText": "Why did the developer go broke? Because they used up all their cache.",
+  "jokeType": "Programming"
+}
+```
+
+### Filter Jokes
+
+```bash
+curl "http://localhost:3000/filter?type=Science"
+```
+
+The type comparison is case-insensitive.
+
+### Delete a Joke
+
+Delete operations require the public demo key in the `x-master-key` header.
 
 ```bash
 curl -X DELETE http://localhost:3000/jokes/1 \
   -H "x-master-key: 4VGP2DN-6EWM4SJ-N6FGRHV-Z3PR3TT"
 ```
 
-Hazır istekler için [`postman/JokeAPI.postman_collection.json`](postman/JokeAPI.postman_collection.json) koleksiyonunu Postman'e aktarabilirsiniz.
+Deleted records are only marked as unavailable in memory; the original dataset is not permanently modified.
 
-## Proje yapısı
+## Postman Collection
+
+Import [`postman/JokeAPI.postman_collection.json`](postman/JokeAPI.postman_collection.json) into Postman to try the prepared requests.
+
+## Project Structure
 
 ```text
 .
@@ -80,8 +118,10 @@ Hazır istekler için [`postman/JokeAPI.postman_collection.json`](postman/JokeAP
 └── README.md
 ```
 
-> Veriler bellekte tutulur. Sunucu yeniden başlatıldığında çalışma sırasında yapılan değişiklikler sıfırlanır.
+## Data Persistence
 
-## Lisans
+The project uses an in-memory array instead of a database. New jokes, updates, and deletion states are reset whenever the server restarts.
 
-MIT
+## License
+
+This project is licensed under the MIT License.
