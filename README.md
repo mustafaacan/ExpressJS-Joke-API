@@ -4,6 +4,8 @@ A learning-focused REST API built with Node.js and Express, accompanied by a rea
 
 > **Course Inspiration:** This learning project was inspired by Angela Yu's *The Complete Full-Stack Web Development Bootcamp*. You can follow the related lesson on [Udemy](https://www.udemy.com/course/the-complete-web-development-bootcamp/learn/lecture/39461822#overview).
 
+> **Project Scope:** This project does not use a database. It works with an in-memory dummy dataset defined in the application, allowing the API and Postman workflow to be explored without any database setup. All runtime changes are reset when the server restarts.
+
 ## Learning Goals
 
 This project demonstrates how to:
@@ -104,7 +106,7 @@ Delete operations require the public demo key in the `x-master-key` header. Dele
 
 ## Data Persistence
 
-The project uses an in-memory array instead of a database. New jokes, updates, and deletion states are reset whenever the server restarts.
+The project uses an in-memory dummy dataset instead of a database. New jokes, updates, and deletion states exist only while the server is running and are reset whenever it restarts.
 
 ## Alternative: cURL
 
