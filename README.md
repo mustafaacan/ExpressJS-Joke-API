@@ -2,6 +2,8 @@
 
 A simple REST API built with Node.js and Express for practicing CRUD operations, middleware, request validation, route parameters, query parameters, and protected endpoints.
 
+> **Course Inspiration:** This learning project was inspired by Angela Yu's *The Complete Full-Stack Web Development Bootcamp*. You can follow the related lesson on [Udemy](https://www.udemy.com/course/the-complete-web-development-bootcamp/learn/lecture/39461822#overview).
+
 ## Learning Goals
 
 This project demonstrates how to:
